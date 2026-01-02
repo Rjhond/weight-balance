@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic Empty Weight</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <table aria-describedby="note">
+      <thead>
+        <tr>
+          <th style="width: 30%">ITEM</th>
+          <th style="width: 17%">WEIGHT (lbs.)</th>
+          <th style="width: 17%">TARE WEIGHT (lbs.)</th>
+          <th style="width: 18%">ARM (Inches)</th>
+          <th style="width: 18%">MOMENT (In - lbs.)</th>
+        </tr>
+      </thead>
+      <tbody id="wb-table-body">
+        <!-- We'll render rows with JS, keep static markup for screen readers fallback -->
+        <tr data-key="right_ldg">
+          <td>RIGHT LDG</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+        <tr data-key="left_ldg">
+          <td>LEFT LDG</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+        <tr data-key="nose_ldg">
+          <td>NOSE LDG</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+        <tr data-key="fuel">
+          <td>FUEL</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+        <tr data-key="pilot">
+          <td>PILOT AND CO-PILOT</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+        <tr data-key="baggage1">
+          <td>BAGGAGE 1</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+        <tr data-key="baggage2">
+          <td>BAGGAGE 2</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+        <tr data-key="passenger">
+          <td>PASSENGER</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              class="weight"
+            />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="tare" />
+          </td>
+          <td>
+            <input type="number" step="0.01" inputmode="decimal" class="arm" />
+          </td>
+          <td class="moment right">0.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display: flex; gap: 10px; align-items: flex-start">
+      <div style="flex: 0 0 35%">
+        <div id="note" class="note small">
+          Note: The weight values will depend on the scenario provided by the
+          instructor.
+        </div>
+      </div>
+
+      <div style="flex: 1">
+        <div class="totals" aria-hidden="false">
+          <div>
+            <label for="totalWeight">TOTAL WEIGHT:</label>
+            <div id="totalWeight" class="result">0.00 lbs.</div>
+          </div>
+          <div>
+            <label for="totalMoment">TOTAL MOMENT:</label>
+            <div id="totalMoment" class="result">0.00 in-lbs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cog" aria-live="polite">
+      CENTER OF GRAVITY : <span id="cog" style="color: #000">0.00 in</span>
+    </div>
+
+    <footer>
+      <button type="button" id="resetBtn">Reset</button>
+      <button type="button" id="fillDemo">Fill Demo Values</button>
+      button
+      <button type="button" id="printBtn" class="primary">
+        Print / Save PDF
+      </button>
+    </footer>
+    <script src="js/script.js"></script>
+  </body>
+</html>
